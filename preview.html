@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل أعطال الموبايل | المهدي ستور</title>
+<meta name="description" content="دليل سريع لأعراض الموبايل: الأسباب المحتملة وأول خطوة آمنة، وزرار واتساب للمهدي ستور.">
+<style>
+:root{--ink:#14213d;--muted:#64748b;--brand:#123b63;--brand2:#1d6a8a;--paper:#f3f7fb;--line:#e3eaf1;--green:#159653}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at top right,#e4f1f8 0,transparent 34%),var(--paper);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+.wrap{max-width:780px;margin:0 auto;padding:18px 15px 26px}
+.shop{position:relative;overflow:hidden;background:linear-gradient(125deg,#102a43,#164e70 65%,#247b91);color:#fff;border-radius:22px;padding:22px 22px 20px;margin-bottom:16px;box-shadow:0 12px 28px rgba(16,42,67,.18)}
+.shop:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(255,255,255,.13);border-radius:50%;left:-58px;top:-90px;box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 48px rgba(255,255,255,.025)}
+.shop b{font-size:27px;display:block;position:relative;z-index:1;letter-spacing:.2px}
+.shop span{display:block;opacity:.88;font-size:13px;position:relative;z-index:1}
+.shop .tagline{font-size:15px;font-weight:600;margin-top:8px;opacity:1}
+.card{background:#fff;border:1px solid rgba(220,230,239,.9);border-radius:18px;padding:19px;margin-bottom:14px;box-shadow:0 5px 18px rgba(31,55,80,.055)}
+h1{margin:0 0 7px;font-size:26px;color:#123b63}
+h2{margin:0 0 12px;font-size:19px;color:#173e5c}
+h3{margin:15px 0 5px;font-size:16px;color:#245c78}
+p{margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{min-height:46px;padding:9px 15px;border:1px solid #d4e0e9;background:#f9fbfd;color:#23435c;border-radius:13px;font:inherit;font-weight:600;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.chip:hover{border-color:#6c9bb5;transform:translateY(-1px)}
+.chip[aria-pressed=true]{background:#164e70;color:#fff;border-color:#164e70;box-shadow:0 4px 10px rgba(22,78,112,.18)}
+ul,ol{margin:5px 0;padding-inline-start:23px}
+li{padding:2px 0}
+.warn{background:#fff1ef;border:1px solid #ffd6d0;border-inline-start:4px solid #d94a3a;padding:11px 13px;border-radius:12px;margin-top:13px;color:#7b2922}
+.note{background:#eff6fb;border:1px dashed #b8cfdf;border-radius:14px;padding:13px 14px;color:#31566f}
+.wa{display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;background:linear-gradient(120deg,#159653,#20b66a);color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:14px;margin-top:12px;font-size:17px;box-shadow:0 7px 16px rgba(21,150,83,.18);transition:transform .18s,filter .18s}
+.wa:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.foot{font-size:12px;color:#718096;text-align:center;padding:8px 8px 20px}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(16,42,67,.55)}
+.modal.open{display:flex}
+.modal-box{position:relative;background:var(--paper);width:100%;max-width:640px;max-height:88vh;overflow-y:auto;border-radius:20px;padding:16px 14px 14px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal-x{position:sticky;top:0;display:block;margin:0 0 8px auto;min-height:44px;padding:8px 18px;border:0;border-radius:12px;background:#164e70;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+body.noscroll{overflow:hidden}
+@media(min-width:600px){.wrap{padding:26px 20px 34px}.shop{padding:25px 26px}.card{padding:22px}.chip{padding-inline:17px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="shop">
+<b>المهدي ستور</b>
+<span>El Mahdy Store · طهره حميد – آخر شارع السوق</span>
+<span class="tagline">إكسسوارات وصيانة الموبايلات — خبرة واهتمام بتفاصيل جهازك</span>
+</div>
+<div class="card">
+<h1>دليل أعطال الموبايل</h1>
+<p>اختار اللي بيحصل في موبايلك، وهتعرف الأسباب المحتملة وأول خطوة آمنة. ده إرشاد عام ومش تشخيص، الفحص الحقيقي بيتم على الموبايل نفسه في المهدي ستور.</p>
+</div>
+<div class="card">
+<h2>اختار العَرَض (ممكن أكتر من واحد)</h2>
+<div class="chips" id="chips"></div>
+</div>
+<div class="card note">دوس على العَرَض اللي عندك وهتظهرلك النتيجة في نافذة منبثقة.</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="نتيجة التشخيص"><div class="modal-box"><button type="button" class="modal-x" id="mclose">إغلاق ✕</button><div id="results"></div></div></div>
+<div class="card">
+<h2>لسه المشكلة موجودة؟ ابعتلنا على واتساب</h2>
+<p id="wanote"></p>
+<a class="wa" id="wa" href="#" target="_blank" rel="noopener">ابعت المشكلة على واتساب</a>
+</div>
+<div class="card">
+<h2>المهدي ستور (El Mahdy Store)</h2>
+<p>آخر شارع السوق، طهره حميد. موبايلات وصيانة وإكسسوارات.</p>
+</div>
+<div class="foot">الصفحة دي إرشاد عام ومش بديل للفحص. مفيش في الصفحة وعد بسعر أو ضمان أو توفر أو مواعيد.</div>
+</div>
+<script>
+var SHOP="201060800549";
+var symptoms=[
+ {
+  "id": "heat",
+  "label": "الموبايل بيسخن",
+  "causes": [
+   "برامج كتير شغالة في الخلفية",
+   "شحن وإنت بتلعب أو بتتفرج",
+   "كفر تقيل بيحبس الحرارة",
+   "بطارية قديمة أو فيها مشكلة"
+  ],
+  "steps": [
+   "فصل الشاحن وقفل البرامج",
+   "شيل الكفر وسيب الموبايل في مكان ضلة",
+   "متحطوش في التلاجة ولا قدام تكييف مباشر"
+  ],
+  "warn": "لو البطارية منفوخة أو الموبايل سخن جدًا ومش بيبرد، وقف استخدامه وابعد عن الشاحن وهات الموبايل للمحل."
+ },
+ {
+  "id": "battery",
+  "label": "البطارية بتخلص بسرعة",
+  "causes": [
+   "بطارية قديمة وسعتها قلت",
+   "برامج بتشتغل في الخلفية",
+   "سطوع الشاشة عالي أو إشارة ضعيفة",
+   "تحديث جديد لسه بيظبط نفسه"
+  ],
+  "steps": [
+   "شوف من الإعدادات أي برنامج بيستهلك أكتر بطارية",
+   "قلل سطوع الشاشة",
+   "لو بقالها سنين، غالبًا محتاجة فحص"
+  ],
+  "warn": "لو البطارية منفوخة أو الغطا ورا بيرتفع، بطل شحن واستخدام وهات الموبايل للمحل."
+ },
+ {
+  "id": "charge",
+  "label": "مش بيشحن",
+  "causes": [
+   "وسخ أو تراب في فتحة الشحن",
+   "كابل أو شاحن تالف",
+   "فتحة الشحن مفكوكة أو فيها عطل",
+   "مشكلة في البطارية أو في دايرة الشحن"
+  ],
+  "steps": [
+   "جرب كابل وشاحن تانيين",
+   "جرب بريزة تانية",
+   "بص في فتحة الشحن بكشاف، لو فيها وسخ ظاهر نضفها بخشبة رفيعة وهو مطفي، من غير معدن",
+   "لو لسه، متفضلش تحاول بالعافية"
+  ]
+ },
+ {
+  "id": "touch",
+  "label": "اللمس بيشتغل لوحده",
+  "causes": [
+   "وسخ أو رطوبة على الشاشة",
+   "اللزقة أو الجراب بيضغط على الشاشة",
+   "ضربة أو كسر شعر في الشاشة",
+   "عطل في الشاشة نفسها"
+  ],
+  "steps": [
+   "امسح الشاشة بقماشة نضيفة ناشفة",
+   "شيل اللزقة والكفر",
+   "اعمل إعادة تشغيل"
+  ]
+ },
+ {
+  "id": "slow",
+  "label": "بطيء أو بيهنج",
+  "causes": [
+   "الذاكرة ممتلئة",
+   "برامج كتير مفتوحة",
+   "تحديث ناقص أو برنامج تقيل",
+   "ذاكرة الموبايل قديمة"
+  ],
+  "steps": [
+   "امسح الصور والفيديوهات المكررة وانقلها",
+   "امسح البرامج اللي مش بتستخدمها",
+   "اعمل إعادة تشغيل",
+   "خد نسخة من صورك وكونتاتك قبل أي إعادة ضبط"
+  ]
+ },
+ {
+  "id": "screen",
+  "label": "الشاشة مكسورة أو سودا",
+  "causes": [
+   "ضربة أو وقعة",
+   "الشاشة نفسها تالفة",
+   "الموبايل شغال والشاشة بس هي اللي ضاربة"
+  ],
+  "steps": [
+   "متضغطش على الكسر وخلي بالك من الزجاج",
+   "لو لسه شغال، انقل صورك وبياناتك المهمة",
+   "غطي الكسر بشريط شفاف لحد ما تيجي"
+  ]
+ },
+ {
+  "id": "dead",
+  "label": "مش بيفتح خالص",
+  "causes": [
+   "البطارية فاضية تمامًا",
+   "عطل في الشحن",
+   "عطل في البوردة",
+   "ميّه أو وقعة قوية"
+  ],
+  "steps": [
+   "سيبه على الشاحن ربع ساعة وبعدين جرب تفتحه",
+   "جرب شاحن تاني",
+   "متفتحوش بنفسك"
+  ]
+ },
+ {
+  "id": "water",
+  "label": "وقع في مَيّه",
+  "causes": [
+   "ميّه دخلت للبوردة",
+   "ممكن تعمل تآكل بعد وقت"
+  ],
+  "steps": [
+   "اطفيه فورًا ومتشحنوش",
+   "شيل الشريحة والكفر",
+   "نشفه من بره بقماشة، ومتحطوش في الرز ولا قدام سشوار",
+   "هاته للمحل بأسرع وقت"
+  ],
+  "warn": "كل ما الوقت عدى كل ما الضرر بيزيد. متحاولش تشغله."
+ },
+ {
+  "id": "signal",
+  "label": "الشبكة أو النت ضعيف",
+  "causes": [
+   "تغطية ضعيفة في المكان",
+   "الشريحة مش متظبطة",
+   "إعدادات الشبكة",
+   "عطل في هوائي الموبايل"
+  ],
+  "steps": [
+   "اعمل وضع الطيران 10 ثواني وبعدين طفيه",
+   "جرب الشريحة في موبايل تاني",
+   "اعمل إعادة تشغيل"
+  ]
+ },
+ {
+  "id": "sound",
+  "label": "الصوت أو المايك",
+  "causes": [
+   "وسخ في السماعة أو المايك",
+   "الجراب بيسد الفتحة",
+   "عطل في السماعة أو المايك"
+  ],
+  "steps": [
+   "شيل الكفر",
+   "نضف الفتحة بفرشة ناعمة",
+   "جرب سماعة خارجية أو مكالمة سبيكر"
+  ]
+ }
+,
+ {
+  "id": "slowcharge",
+  "label": "الشحن بطيء جدًا",
+  "causes": ["شاحن أو كابل قدرته ضعيفة أو تالف", "الشحن أثناء استخدام تطبيقات تقيلة", "اتساخ أو تلف في مدخل الشحن", "ارتفاع حرارة الجهاز أو مشكلة بالبطارية"],
+  "steps": ["جرب شاحن وكابل مضمونين ومتوافقين مع جهازك", "اقفل الشاشة وسيب الموبايل يشحن من غير استخدام", "جرّب مقبس كهرباء مختلف", "لو الشحن بطيء مع كل الشواحن، محتاج فحص مدخل الشحن والبطارية"]
+ },
+ {
+  "id": "portloose",
+  "label": "الشاحن بيفصل أو لازم أحرّك السلك",
+  "causes": ["أتربة أو وبر داخل مدخل الشحن", "الكابل تالف أو رأسه متآكلة", "مدخل الشحن مفكوك أو تالف"],
+  "steps": ["جرّب كابل سليم ومتوافق من غير ما تحركه بعنف", "افحص المدخل بكشاف من غير إدخال دبوس أو أداة معدنية", "لو المدخل واسع أو الشحن بيفصل مع كذا كابل، وقف الضغط عليه وخليه يتفحص فنيًا"],
+  "warn": "متثبتش السلك بزاوية أو تضغط عليه؛ ده ممكن يزود تلف المدخل."
+ },
+ {
+  "id": "restart",
+  "label": "الموبايل بيعمل إعادة تشغيل لوحده",
+  "causes": ["تطبيق فيه مشكلة أو تحديث غير مكتمل", "مساحة التخزين شبه ممتلئة", "بطارية ضعيفة أو غير مستقرة", "سخونة زائدة أو عطل هاردوير"],
+  "steps": ["شيل أي تطبيق نزلته قبل ظهور المشكلة لو تقدر", "اتأكد إن فيه مساحة فاضية كفاية", "حدّث النظام والتطبيقات بعد حفظ بياناتك", "لو بيعيد التشغيل حتى من غير استخدام، محتاج فحص البطارية والدوائر"]
+ },
+ {
+  "id": "apps",
+  "label": "التطبيقات بتقفل لوحدها",
+  "causes": ["إصدار التطبيق قديم أو فيه خلل", "مساحة أو ذاكرة تشغيل غير كافية", "ملفات مؤقتة تالفة", "مشكلة في تحديث النظام أو خدماته"],
+  "steps": ["حدّث التطبيق من المتجر الرسمي", "اعمل إعادة تشغيل للموبايل", "فضّي مساحة تخزين", "امسح ذاكرة التخزين المؤقت للتطبيق من الإعدادات، من غير مسح بياناته إلا لو عامل نسخة احتياطية"]
+ },
+ {
+  "id": "wifi",
+  "label": "الواي فاي مش بيفتح أو بيفصل",
+  "causes": ["مشكلة في الراوتر أو الإنترنت", "إعدادات شبكة محفوظة بشكل خاطئ", "تحديث بالنظام أو تطبيق مؤثر", "عطل في دائرة الواي فاي أو الهوائي"],
+  "steps": ["جرّب شبكة واي فاي تانية", "أعد تشغيل الراوتر والموبايل", "اعمل نسيان للشبكة واتصل بيها من جديد", "جرّب إعادة ضبط إعدادات الشبكة بعد معرفة كلمات مرور الشبكات المحفوظة"]
+ },
+ {
+  "id": "bluetooth",
+  "label": "البلوتوث مش بيقترن أو بيفصل",
+  "causes": ["الجهاز التاني متصل بموبايل آخر", "خلل في الاقتران المحفوظ", "المسافة أو التداخل اللاسلكي", "مشكلة في إعدادات النظام أو دائرة البلوتوث"],
+  "steps": ["قرّب الجهازين وخلي الجهاز التاني في وضع الاقتران", "احذف الاقتران القديم واعمل اقتران من جديد", "أعد تشغيل الجهازين", "اختبر الموبايل مع سماعة أو جهاز بلوتوث آخر"]
+ },
+ {
+  "id": "sim",
+  "label": "الموبايل مش قارئ الشريحة",
+  "causes": ["الشريحة تالفة أو راكبة غلط", "درج الشريحة متني أو غير ثابت", "اتساخ نقاط التلامس", "عطل في قارئ الشريحة أو دائرة الشبكة"],
+  "steps": ["اطفي الموبايل وركّب الشريحة بشكل صحيح", "جرّب الشريحة في موبايل تاني", "جرّب شريحة سليمة في جهازك", "لو جهازك مش بيقرأ أي شريحة، محتاج فحص القارئ"]
+ },
+ {
+  "id": "camera",
+  "label": "الكاميرا مش بتفتح أو الصورة مش واضحة",
+  "causes": ["عدسة الكاميرا متسخة أو عليها بصمات", "تطبيق الكاميرا معلّق", "تطبيق آخر بيستخدم الكاميرا", "تلف في الكاميرا بعد وقعة أو رطوبة"],
+  "steps": ["امسح العدسة بقماشة ناعمة", "اقفل تطبيق الكاميرا وافتحه تاني وأعد تشغيل الجهاز", "جرّب الكاميرا من تطبيق موثوق آخر", "لو فيه بقع ثابتة أو اهتزاز أو رسالة خطأ، اعمل فحص للكاميرا"]
+ },
+ {
+  "id": "flash",
+  "label": "الفلاش مش شغال",
+  "causes": ["حرارة الجهاز مرتفعة", "البطارية منخفضة أو وضع توفير الطاقة", "الكاميرا أو تطبيق آخر مستخدم الفلاش", "عطل في فلاش LED أو دائرته"],
+  "steps": ["سيب الجهاز يبرد لو سخن", "اقفل الكاميرا والتطبيقات اللي ممكن تستخدم الفلاش", "أعد تشغيل الموبايل وجرب الكشاف", "لو الكشاف والفلاش مش شغالين، محتاج فحص فني"]
+ },
+ {
+  "id": "fingerprint",
+  "label": "البصمة مش بتتعرف",
+  "causes": ["الإصبع أو حساس البصمة مبلول أو متسخ", "جرح أو تغير مؤقت في بصمة الإصبع", "اسكرينة أو جراب بيأثر على حساس الشاشة", "عطل في حساس البصمة"],
+  "steps": ["نضف وجفف الإصبع والحساس", "جرّب إصبع تاني مسجل", "احذف البصمة وسجلها من جديد إذا كان الخيار متاحًا", "لو الحساس لا يستجيب نهائيًا بعد وقعة، يحتاج فحص"]
+ },
+ {
+  "id": "storage",
+  "label": "مساحة التخزين ممتلئة",
+  "causes": ["صور وفيديوهات كبيرة", "ملفات تنزيل وواتساب متراكمة", "تطبيقات غير مستخدمة", "ملفات مؤقتة وبيانات تطبيقات كثيرة"],
+  "steps": ["راجع استهلاك المساحة من الإعدادات", "انقل الصور والفيديوهات المهمة لنسخة احتياطية", "امسح الملفات المكررة والتنزيلات التي لا تحتاجها", "راجع ملفات واتساب قبل حذف أي شيء مهم"]
+ },
+ {
+  "id": "calls",
+  "label": "المكالمات بتقطع أو الطرف التاني مش سامعني",
+  "causes": ["تغطية شبكة ضعيفة أو مشكلة من شركة الاتصالات", "الميكروفون مسدود أو تالف", "الشريحة أو إعدادات الشبكة", "عطل في هوائي الشبكة أو دائرة الصوت"],
+  "steps": ["جرّب المكالمة في مكان تغطيته أقوى", "اختبر التسجيل الصوتي ومكالمة السبيكر", "جرّب الشريحة في جهاز آخر", "لو المشكلة مستمرة مع أكثر من شريحة، اعمل فحص للشبكة والصوت"]
+ },
+ {
+  "id": "vibration",
+  "label": "الهزاز مش شغال",
+  "causes": ["وضع عدم الإزعاج أو إعدادات الاهتزاز", "إعدادات اهتزاز التطبيقات", "خلل مؤقت بالنظام", "عطل في موتور الهزاز أو توصيلاته"],
+  "steps": ["راجع إعدادات الصوت والاهتزاز", "اقفل وضع عدم الإزعاج", "أعد تشغيل الموبايل وجرب اختبار الاهتزاز إن كان متاحًا", "لو مفيش اهتزاز نهائيًا، يحتاج فحص موتور الهزاز"]
+ },
+ {
+  "id": "headphones",
+  "label": "السماعة السلك مش شغالة",
+  "causes": ["السماعة أو الكابل تالف", "مدخل السماعة أو USB-C فيه أتربة", "الموبايل متصل بجهاز بلوتوث آخر", "عطل في المدخل أو دائرة الصوت"],
+  "steps": ["جرّب السماعة على جهاز تاني", "افصل البلوتوث مؤقتًا", "جرّب سماعة متوافقة وسليمة", "متدخلش أدوات معدنية في المدخل، ولو المشكلة مستمرة اعمل فحص"]
+ }
+];
+var picked=[];
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
+function li(a){return a.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")}
+function waLink(sel){
+ var text=sel.length?"السلام عليكم، موبايلي فيه مشكلة: "+sel.map(function(s){return s.label}).join("، ")+". جربت دليل أعطال الموبايل وعايز أسأل.":"السلام عليكم، عايز أسأل عن مشكلة في موبايلي.";
+ return "https://wa.me/"+SHOP+"?text="+encodeURIComponent(text);
+}
+function render(){
+ var sel=symptoms.filter(function(s){return picked.indexOf(s.id)>-1});
+ document.querySelectorAll(".chip").forEach(function(b){b.setAttribute("aria-pressed",picked.indexOf(b.dataset.id)>-1)});
+ var r=document.getElementById("results");
+ r.innerHTML=sel.length?sel.map(function(s){return "<div class=\"card\"><h2>"+esc(s.label)+"</h2><h3>الأسباب المحتملة</h3><ul>"+li(s.causes)+"</ul><h3>جرب الأول</h3><ol>"+li(s.steps)+"</ol>"+(s.warn?"<div class=\"warn\"><b>تنبيه:</b> "+esc(s.warn)+"</div>":"")+"</div>"}).join(""):"";
+ document.getElementById("wa").href=waLink(sel);
+ var m=document.getElementById("modal");if(sel.length&&window.__open){m.classList.add("open");document.body.classList.add("noscroll")}else{m.classList.remove("open");document.body.classList.remove("noscroll")}
+ document.getElementById("wanote").textContent=sel.length?"هنكتب الأعراض اللي اخترتها في الرسالة. اسأل عن السعر والتوفر والمواعيد في الشات.":"اسأل عن مشكلة موبايلك، وللسعر والتوفر والمواعيد ابعتلنا رسالة.";
+}
+var c=document.getElementById("chips");
+symptoms.forEach(function(s){var b=document.createElement("button");b.type="button";b.className="chip";b.dataset.id=s.id;b.textContent=s.label;b.onclick=function(){var i=picked.indexOf(s.id);if(i>-1)picked.splice(i,1);else picked.push(s.id);window.__open=true;render()};c.appendChild(b)});
+function closeM(){window.__open=false;picked.length=0;render()}
+document.getElementById("mclose").onclick=closeM;
+document.getElementById("modal").addEventListener("click",function(e){if(e.target===this)closeM()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeM()});
+render();
+</script>
+</body>
+</html>
