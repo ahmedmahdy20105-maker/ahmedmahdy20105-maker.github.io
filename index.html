@@ -329,7 +329,7 @@ function render(){
 }
 var c=document.getElementById("chips");
 symptoms.forEach(function(s){var b=document.createElement("button");b.type="button";b.className="chip";b.dataset.id=s.id;b.textContent=s.label;b.onclick=function(){var i=picked.indexOf(s.id);if(i>-1)picked.splice(i,1);else picked.push(s.id);window.__open=true;render()};c.appendChild(b)});
-function closeM(){window.__open=false;render()}
+function closeM(){window.__open=false;picked.length=0;render()}
 document.getElementById("mclose").onclick=closeM;
 document.getElementById("modal").addEventListener("click",function(e){if(e.target===this)closeM()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeM()});
