@@ -32,6 +32,11 @@ li{padding:2px 0}
 .wa{display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;background:linear-gradient(120deg,#159653,#20b66a);color:#fff;text-decoration:none;font-weight:700;padding:15px;border-radius:14px;margin-top:12px;font-size:17px;box-shadow:0 7px 16px rgba(21,150,83,.18);transition:transform .18s,filter .18s}
 .wa:hover{filter:brightness(1.04);transform:translateY(-1px)}
 .foot{font-size:12px;color:#718096;text-align:center;padding:8px 8px 20px}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(16,42,67,.55)}
+.modal.open{display:flex}
+.modal-box{position:relative;background:var(--paper);width:100%;max-width:640px;max-height:88vh;overflow-y:auto;border-radius:20px;padding:16px 14px 14px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal-x{position:sticky;top:0;display:block;margin:0 0 8px auto;min-height:44px;padding:8px 18px;border:0;border-radius:12px;background:#164e70;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+body.noscroll{overflow:hidden}
 @media(min-width:600px){.wrap{padding:26px 20px 34px}.shop{padding:25px 26px}.card{padding:22px}.chip{padding-inline:17px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
 </style>
@@ -51,7 +56,8 @@ li{padding:2px 0}
 <h2>اختار العَرَض (ممكن أكتر من واحد)</h2>
 <div class="chips" id="chips"></div>
 </div>
-<div id="results"><div class="card note">دوس على العَرَض اللي عندك وهتظهرلك النتيجة هنا.</div></div>
+<div class="card note">دوس على العَرَض اللي عندك وهتظهرلك النتيجة في نافذة منبثقة.</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="نتيجة التشخيص"><div class="modal-box"><button type="button" class="modal-x" id="mclose">إغلاق ✕</button><div id="results"></div></div></div>
 <div class="card">
 <h2>لسه المشكلة موجودة؟ ابعتلنا على واتساب</h2>
 <p id="wanote"></p>
@@ -316,12 +322,17 @@ function render(){
  var sel=symptoms.filter(function(s){return picked.indexOf(s.id)>-1});
  document.querySelectorAll(".chip").forEach(function(b){b.setAttribute("aria-pressed",picked.indexOf(b.dataset.id)>-1)});
  var r=document.getElementById("results");
- r.innerHTML=sel.length?sel.map(function(s){return "<div class=\"card\"><h2>"+esc(s.label)+"</h2><h3>الأسباب المحتملة</h3><ul>"+li(s.causes)+"</ul><h3>جرب الأول</h3><ol>"+li(s.steps)+"</ol>"+(s.warn?"<div class=\"warn\"><b>تنبيه:</b> "+esc(s.warn)+"</div>":"")+"</div>"}).join(""):"<div class=\"card note\">دوس على العَرَض اللي عندك وهتظهرلك النتيجة هنا.</div>";
+ r.innerHTML=sel.length?sel.map(function(s){return "<div class=\"card\"><h2>"+esc(s.label)+"</h2><h3>الأسباب المحتملة</h3><ul>"+li(s.causes)+"</ul><h3>جرب الأول</h3><ol>"+li(s.steps)+"</ol>"+(s.warn?"<div class=\"warn\"><b>تنبيه:</b> "+esc(s.warn)+"</div>":"")+"</div>"}).join(""):"";
  document.getElementById("wa").href=waLink(sel);
+ var m=document.getElementById("modal");if(sel.length&&window.__open){m.classList.add("open");document.body.classList.add("noscroll")}else{m.classList.remove("open");document.body.classList.remove("noscroll")}
  document.getElementById("wanote").textContent=sel.length?"هنكتب الأعراض اللي اخترتها في الرسالة. اسأل عن السعر والتوفر والمواعيد في الشات.":"اسأل عن مشكلة موبايلك، وللسعر والتوفر والمواعيد ابعتلنا رسالة.";
 }
 var c=document.getElementById("chips");
-symptoms.forEach(function(s){var b=document.createElement("button");b.type="button";b.className="chip";b.dataset.id=s.id;b.textContent=s.label;b.onclick=function(){var i=picked.indexOf(s.id);if(i>-1)picked.splice(i,1);else picked.push(s.id);render()};c.appendChild(b)});
+symptoms.forEach(function(s){var b=document.createElement("button");b.type="button";b.className="chip";b.dataset.id=s.id;b.textContent=s.label;b.onclick=function(){var i=picked.indexOf(s.id);if(i>-1)picked.splice(i,1);else picked.push(s.id);window.__open=true;render()};c.appendChild(b)});
+function closeM(){window.__open=false;render()}
+document.getElementById("mclose").onclick=closeM;
+document.getElementById("modal").addEventListener("click",function(e){if(e.target===this)closeM()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeM()});
 render();
 </script>
 </body>
